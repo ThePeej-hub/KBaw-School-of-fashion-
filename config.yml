@@ -1,0 +1,27 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "site_images"
+    label: "Website Photos"
+    files:
+      - file: "images/manifest.json"
+        label: "Website Photos"
+        name: "manifest"
+        fields:
+          - { label: "Hero Photo (homepage top)", name: "hero", widget: "image" }
+          - { label: "School Crest / Logo", name: "crest", widget: "image" }
+          - { label: "Portfolio Photo 1", name: "portfolio_1", widget: "image" }
+          - { label: "Portfolio Photo 2", name: "portfolio_2", widget: "image" }
+          - { label: "Portfolio Photo 3", name: "portfolio_3", widget: "image" }
+          - { label: "Portfolio Photo 4", name: "portfolio_4", widget: "image" }
+          - { label: "Portfolio Photo 5", name: "portfolio_5", widget: "image" }
+          - { label: "Portfolio Photo 6", name: "portfolio_6", widget: "image" }
+          - { label: "Studio Life Photo 1", name: "studio_1", widget: "image" }
+          - { label: "Studio Life Photo 2", name: "studio_2", widget: "image" }
+          - { label: "Studio Life Photo 3", name: "studio_3", widget: "image" }
+          - { label: "Studio Life Photo 4", name: "studio_4", widget: "image" }

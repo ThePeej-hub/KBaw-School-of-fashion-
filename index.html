@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professor Kbaw School of Fashion and Designing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-1:#0d1836;
+    --navy-2:#152352;
+    --navy-3:#1e2f66;
+    --gold:#d6a545;
+    --gold-light:#e6c877;
+    --cream:#f6f1e6;
+    --white:#ffffff;
+    --ink:#eef1fb;
+    --muted: rgba(238,241,251,0.66);
+    --hair: rgba(255,255,255,0.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 550px at 12% -8%, var(--navy-3), transparent 60%),
+      radial-gradient(900px 650px at 108% 8%, var(--navy-3), transparent 55%),
+      linear-gradient(180deg, var(--navy-1) 0%, var(--navy-2) 45%, var(--navy-1) 100%);
+    color:var(--ink);
+    font-family:'Manrope', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{ font-family:'Cormorant Garamond', serif; font-weight:600; letter-spacing:.01em; margin:0; color:var(--white);}
+  p{margin:0; color:var(--muted); line-height:1.65;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  a{color:inherit;text-decoration:none;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--gold-light);font-weight:700;margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);display:inline-block;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:15px 30px;border-radius:999px;font-weight:700;font-size:14px;
+    letter-spacing:.03em;cursor:pointer;transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-gold{background:linear-gradient(135deg, var(--gold-light), var(--gold)); color:var(--navy-1); box-shadow:0 10px 30px -10px rgba(207,159,66,.6);}
+  .btn-gold:hover{transform:translateY(-2px);}
+  .btn-ghost{border:1.5px solid var(--gold-light); color:var(--gold-light);}
+  .btn-ghost:hover{background:rgba(230,200,119,.08);}
+  section{padding:88px 0;}
+  section.tight{padding:44px 0;}
+  .section-head{max-width:640px;margin-bottom:52px;}
+  .section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+  .section-head h2{font-size:clamp(28px,3.4vw,40px);}
+  .divider{border:none;border-top:1px solid var(--hair);margin:0;}
+
+  /* GOLD CONTRAST PANELS */
+  .gold-panel{
+    --ink: var(--navy-1);
+    --muted: rgba(13,24,54,.68);
+    --hair: rgba(13,24,54,.16);
+    --white: var(--navy-1);
+    background: linear-gradient(135deg, var(--gold-light), var(--gold) 65%, #cf9f42);
+    border: 1px solid rgba(13,24,54,.14);
+    border-radius: 28px;
+    padding: 60px 46px;
+  }
+  .gold-panel .eyebrow{ color: var(--navy-2); }
+  .gold-panel .eyebrow::before{ background: var(--navy-2); }
+  .gold-panel .why-card{ background: rgba(255,255,255,.38); }
+  .gold-panel .why-card .ic{ background: rgba(13,24,54,.12); border-color: rgba(13,24,54,.4); color: var(--navy-1); }
+  .gold-panel .process-row::before{ background: repeating-linear-gradient(90deg, rgba(13,24,54,.28) 0 10px, transparent 10px 18px); }
+  .gold-panel .step-num{ border-color: var(--navy-2); color: var(--navy-2); }
+  .gold-panel details{ background: rgba(255,255,255,.38); }
+  .gold-panel summary{ color: var(--navy-1); }
+  .gold-panel summary::after{ color: var(--navy-2); }
+  @media (max-width:640px){ .gold-panel{ padding:44px 24px; border-radius:20px; } }
+
+  /* NAV */
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 0;position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(13,24,54,0.55);
+    border-bottom:1px solid var(--hair);
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand img{width:40px;height:40px;object-fit:contain;background:var(--white);border-radius:10px;padding:3px;border:1px solid var(--hair);}
+  .brand-text{display:flex;flex-direction:column;line-height:1.15;}
+  .brand-name{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--white);letter-spacing:.01em;}
+  .brand-sub{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-light);font-weight:700;}
+  .nav-links{display:flex;gap:30px;font-size:13.5px;color:var(--muted);font-weight:600;}
+  .nav-links a:hover{color:var(--gold-light);}
+  @media (max-width:820px){ .nav-links{display:none;} }
+
+  /* HERO */
+  .hero{
+    position:relative; min-height:88vh; display:flex; align-items:center;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; left:0; right:0; bottom:-1px; height:340px;
+    background:linear-gradient(180deg, transparent 0%, var(--navy-1) 92%);
+    pointer-events:none; z-index:1;
+  }
+  .hero-bg{
+    position:absolute; inset:0;
+    width:100%; height:100%; object-fit:cover; object-position:50% 20%;
+    filter:saturate(0.9) contrast(1.02);
+    will-change: transform;
+    transition: transform .35s linear;
+    animation: heroZoomIntro 7s ease-in-out 1 both;
+  }
+  .hero-scrim{
+    position:absolute; inset:0;
+    background:
+      radial-gradient(80% 60% at 50% 30%, rgba(13,24,54,.32), rgba(13,24,54,.7) 72%),
+      linear-gradient(180deg, var(--navy-1) 0%, rgba(13,24,54,.4) 16%, rgba(13,24,54,.42) 68%, var(--navy-1) 100%);
+  }
+  @keyframes heroZoomIntro{
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.12); }
+    100% { transform: scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce){ .hero-bg{ animation:none; } }
+  .hero-content{position:relative; z-index:2; padding:60px 0; text-align:center; display:flex; flex-direction:column; align-items:center;}
+  .hero-content .eyebrow{color:var(--gold-light); justify-content:center;}
+  .hero-content h1{font-size:clamp(40px,6vw,68px); line-height:1.04; max-width:680px; margin-left:auto; margin-right:auto; text-shadow:0 2px 24px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.5);}
+  .hero-content h1 em{font-style:italic; color:var(--gold-light);}
+  .hero-content p.lead{max-width:480px;font-size:17px;margin-top:22px;margin-left:auto;margin-right:auto;color:var(--ink);opacity:.95;text-shadow:0 2px 14px rgba(0,0,0,.55);}
+  .hero-ctas{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap;justify-content:center;}
+  .hero-badges{display:flex;gap:34px;margin-top:56px;justify-content:center;}
+  .hero-badges .b{text-align:center;}
+  .hero-badges .b .n{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gold-light);font-weight:600;}
+  .hero-badges .b .l{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px;}
+
+  /* PROGRAM & SOLUTIONS */
+  .solve-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+  .solve-list .row{display:flex;gap:18px;padding:22px 0;border-top:1px solid var(--hair);}
+  .solve-list .row:last-child{border-bottom:1px solid var(--hair);}
+  .solve-list .row .mk{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gold-light);flex:none;display:flex;align-items:center;justify-content:center;color:var(--gold-light);font-size:13px;font-weight:700;}
+  .solve-list .row h4{color:var(--white);font-size:17px;font-family:'Manrope',sans-serif;font-weight:700;margin-bottom:6px;}
+  .programs-card{background:linear-gradient(160deg, var(--navy-3), var(--navy-2)); border:1px solid var(--hair); border-radius:20px; padding:36px;}
+  .programs-card h3{color:var(--gold-light); font-size:22px; margin-bottom:22px;}
+  .programs-card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;}
+  .programs-card li{display:flex;align-items:center;gap:14px;color:var(--white);font-weight:600;font-size:15px;padding-bottom:16px;border-bottom:1px solid var(--hair);}
+  .programs-card li:last-child{border-bottom:none;padding-bottom:0;}
+  .programs-card li .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none;}
+
+  /* WHY CHOOSE US */
+  .why-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;max-width:900px;margin:0 auto;}
+  .why-grid .why-card{flex:1 1 170px; min-width:150px;}
+  @media (max-width:640px){ .why-grid .why-card{flex:0 1 45%;} }
+  .why-card{background:rgba(255,255,255,.04); border:1px solid var(--hair); border-radius:16px; padding:30px 24px;}
+  .why-card .ic{width:46px;height:46px;border-radius:12px;background:rgba(207,159,66,.14);border:1px solid var(--gold-light);display:flex;align-items:center;justify-content:center;color:var(--gold-light);font-size:19px;margin-bottom:20px;}
+  .why-card h4{color:var(--white);font-family:'Manrope',sans-serif;font-size:16px;font-weight:700;margin-bottom:8px;}
+  .why-card p{font-size:14px;}
+
+  /* GENERIC PLACEHOLDER TAG */
+
+  /* REVIEWS */
+  .reviews-row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  @media (max-width:900px){ .reviews-row{grid-template-columns:1fr;} }
+  .review-card{background:rgba(255,255,255,.04);border:1px solid var(--hair);border-radius:16px;padding:28px;}
+  .stars{color:var(--gold);letter-spacing:2px;margin-bottom:16px;font-size:14px;}
+  .review-card p.q{color:var(--ink);font-size:15px;font-style:italic;}
+  .reviewer{display:flex;align-items:center;gap:12px;margin-top:22px;}
+  .avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--navy-3),var(--navy-2));border:1px solid var(--gold-light);overflow:hidden;}
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block;}
+  .reviewer .who b{display:block;color:var(--white);font-size:13.5px;}
+  .reviewer .who span{font-size:12px;color:var(--muted);}
+
+  /* PORTFOLIO */
+  .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media (max-width:900px){ .portfolio-grid{grid-template-columns:1fr 1fr;} }
+  .portfolio-split{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+  .port-col{display:flex;flex-direction:column;gap:18px;}
+  @media (max-width:820px){ .portfolio-split{grid-template-columns:1fr;} }
+  .port-item{aspect-ratio:3/4;border-radius:14px;border:1px solid var(--hair);
+    background:var(--navy-1);
+    position:relative; overflow:hidden;}
+  .port-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease;}
+  .port-item:hover img{transform:scale(1.06);}
+  .port-item::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+    linear-gradient(0deg, rgba(8,32,66,.7) 0%, transparent 40%);}
+  .port-tag{position:absolute;bottom:14px;left:14px;z-index:1;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-light);font-weight:700;background:rgba(8,32,66,.65);padding:6px 12px;border-radius:999px;border:1px solid var(--hair);}
+  .filter-row{display:flex;gap:10px;margin-bottom:32px;flex-wrap:wrap;}
+  .filter-row .f{padding:9px 18px;border-radius:999px;font-size:12.5px;font-weight:700;border:1px solid var(--hair);color:var(--muted);}
+  .filter-row .f.active{background:var(--gold-light);color:var(--navy-1);border-color:transparent;}
+
+  /* PROCESS */
+  .process-row{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;position:relative;}
+  @media (max-width:900px){ .process-row{grid-template-columns:1fr 1fr;} }
+  .process-step{text-align:left;}
+  .step-num{font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--gold-light);border:1.5px solid var(--gold-light);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-weight:600;}
+  .process-step h4{color:var(--white);font-family:'Manrope',sans-serif;font-size:15.5px;font-weight:700;margin-bottom:8px;}
+  .process-step p{font-size:13.5px;}
+
+  /* FIT / NOT FIT */
+  .fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  @media (max-width:820px){ .fit-grid{grid-template-columns:1fr;} }
+  .fit-col{border-radius:18px;padding:34px;border:1px solid var(--hair);}
+  .fit-col.yes{background:linear-gradient(160deg, rgba(207,159,66,.14), rgba(207,159,66,.02)); border-color:var(--gold-light);}
+  .fit-col.no{background:rgba(255,255,255,.03);}
+  .fit-head{display:flex;align-items:center;gap:12px;margin-bottom:24px;}
+  .fit-head .mk{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;}
+  .fit-col.yes .mk{background:var(--gold);color:var(--navy-1);}
+  .fit-col.no .mk{background:rgba(255,255,255,.12);color:var(--white);}
+  .fit-col h3{font-size:20px;color:var(--white);}
+  .fit-row{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px;font-size:14.5px;color:var(--ink);opacity:.9;}
+  .fit-row .m{flex:none;font-weight:800;}
+  .fit-col.yes .m{color:var(--gold-light);}
+  .fit-col.no .m{color:var(--muted);}
+
+  /* PAIN POINTS */
+  .pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  @media (max-width:900px){ .pain-grid{grid-template-columns:1fr;} }
+  .pain-card{background:rgba(255,255,255,.04);border:1px solid var(--hair);border-radius:16px;padding:28px;}
+  .pain-card .qm{font-family:'Cormorant Garamond',serif;font-size:40px;color:var(--gold-light);line-height:1;margin-bottom:12px;}
+  .pain-card p{font-size:14.5px;color:var(--ink);opacity:.85;}
+
+  /* CTA BAND */
+  .cta-band{
+    border-radius:22px;padding:64px 50px;text-align:center;
+    background:linear-gradient(120deg, var(--navy-3), var(--navy-1));
+    border:1px solid var(--gold-light);
+    position:relative;overflow:hidden;
+  }
+  .cta-band::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 260px at 50% -10%, rgba(207,159,66,.25), transparent 70%);}
+  .cta-band > *{position:relative;z-index:1;}
+  .cta-band h2{font-size:clamp(26px,3.6vw,38px);max-width:640px;margin:0 auto 16px;}
+  .cta-band p{max-width:460px;margin:0 auto 34px;}
+  .cta-band .btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+
+  /* FAQ */
+  .faq-list{max-width:800px;margin:0 auto;}
+  details{border:1px solid var(--hair);border-radius:14px;margin-bottom:14px;overflow:hidden;background:rgba(255,255,255,.03);}
+  summary{
+    list-style:none;cursor:pointer;padding:20px 26px;
+    display:flex;align-items:center;justify-content:space-between;
+    color:var(--white);font-weight:700;font-size:15px;
+  }
+  summary::-webkit-details-marker{display:none;}
+  summary::after{content:"+";color:var(--gold-light);font-size:20px;font-weight:400;transition:transform .2s ease;}
+  details[open] summary::after{transform:rotate(45deg);}
+  details .a{padding:0 26px 22px;font-size:14.5px;color:var(--muted);}
+
+  /* FINAL CTA */
+  .final-cta{text-align:center;padding:100px 0 60px;}
+  .final-cta h2{font-size:clamp(30px,4.4vw,50px);max-width:700px;margin:0 auto 18px;}
+  .final-cta p{max-width:480px;margin:0 auto 40px;}
+
+  /* FOOTER */
+  footer{padding-top:60px;}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:34px;}
+  @media (max-width:820px){ .foot-grid{grid-template-columns:1fr 1fr;} }
+  .foot-grid h5{color:var(--gold-light);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px;font-weight:800;}
+  .foot-grid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px;}
+  .foot-grid li a{font-size:14px;color:var(--muted);}
+  .foot-grid li a:hover{color:var(--gold-light);}
+  .foot-brand .brand{margin-bottom:16px;}
+  .foot-brand p{font-size:13.5px;max-width:280px;}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:60px;padding:24px 0;border-top:1px solid var(--hair);font-size:12.5px;color:var(--muted);flex-wrap:wrap;gap:14px;}
+  .socials{display:flex;gap:10px;}
+  .socials a{width:34px;height:34px;border-radius:50%;border:1px solid var(--hair);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--gold-light);}
+
+  /* REGISTRATION MODAL */
+  .modal-overlay{
+    position:fixed; inset:0; z-index:200;
+    background:rgba(6,14,32,.72);
+    backdrop-filter:blur(4px);
+    display:none; align-items:center; justify-content:center;
+    padding:20px;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal-card{
+    width:100%; max-width:460px; max-height:90vh; overflow-y:auto;
+    background:linear-gradient(165deg, var(--navy-2), var(--navy-1));
+    border:1px solid var(--gold-light); border-radius:22px;
+    padding:36px 32px; position:relative;
+    animation: modalIn .3s ease;
+  }
+  @keyframes modalIn{ from{opacity:0; transform:translateY(16px) scale(.98);} to{opacity:1; transform:translateY(0) scale(1);} }
+  .modal-close{
+    position:absolute; top:18px; right:18px; width:32px;height:32px;border-radius:50%;
+    background:rgba(255,255,255,.08); border:1px solid var(--hair); color:var(--ink);
+    display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:16px;
+  }
+  .modal-card h3{font-size:24px; margin-bottom:6px;}
+  .modal-card .sub{font-size:13.5px; color:var(--muted); margin-bottom:26px;}
+  .field{margin-bottom:18px;}
+  .field label{display:block; font-size:12.5px; font-weight:700; color:var(--gold-light); letter-spacing:.03em; margin-bottom:8px;}
+  .field label .opt{color:var(--muted); font-weight:500; text-transform:none; letter-spacing:0;}
+  .field input, .field select{
+    width:100%; padding:13px 14px; border-radius:10px;
+    background:rgba(255,255,255,.06); border:1px solid var(--hair); color:var(--white);
+    font-family:'Manrope',sans-serif; font-size:14.5px;
+  }
+  .field input::placeholder{color:rgba(238,241,251,.4);}
+  .field input:focus, .field select:focus{outline:none; border-color:var(--gold-light);}
+  .field select{appearance:none; -webkit-appearance:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' stroke='%23e6c877' stroke-width='1.6' fill='none'/></svg>");
+    background-repeat:no-repeat; background-position:right 14px center;}
+  .field select option{background:var(--navy-1); color:var(--white);}
+  .modal-submit{width:100%; border:none; margin-top:8px; font-family:inherit; cursor:pointer;}
+  .modal-note{font-size:11.5px; color:var(--muted); text-align:center; margin-top:14px;}
+
+  /* CENTERED LAYOUT PASS */
+  .hero-content{ text-align:center; display:flex; flex-direction:column; align-items:center; }
+  .hero-content h1{ margin-left:auto; margin-right:auto; }
+  .hero-content .lead{ margin-left:auto; margin-right:auto; }
+  .hero-ctas{ justify-content:center; }
+  .hero-badges{ justify-content:center; }
+
+  .section-head{ text-align:center; margin-left:auto; margin-right:auto; }
+
+  .solve-grid{ text-align:center; }
+  .solve-list .row{ flex-direction:column; align-items:center; text-align:center; }
+  .solve-list .row .num-badge, .solve-list .row .mk{ margin:0 auto; }
+  .programs-card{ text-align:center; }
+  .programs-card ul{ align-items:center; }
+  .programs-card li{ justify-content:center; }
+
+  .why-card{ text-align:center; }
+  .why-card .ic{ margin:0 auto 20px; }
+
+  .review-card{ text-align:center; }
+  .reviewer{ justify-content:center; }
+
+  .filter-row{ justify-content:center; }
+
+  .process-step{ text-align:center; }
+  .step-num{ margin:0 auto 22px; }
+
+  .fit-col{ text-align:center; }
+  .fit-head{ justify-content:center; }
+  .fit-row{ justify-content:center; }
+
+  .pain-card{ text-align:center; }
+  .pain-card .qm{ margin:0 auto 12px; }
+
+  summary{ justify-content:center; position:relative; }
+  summary::after{ position:absolute; right:26px; }
+  .a{ text-align:center; }
+
+  .port-tag{ left:50%; transform:translateX(-50%); }
+
+  .foot-grid{ text-align:center; }
+  .foot-grid ul{ align-items:center; }
+  .foot-brand .brand{ justify-content:center; }
+  .brand-text{ align-items:center; }
+  .foot-bottom{ flex-direction:column; justify-content:center; text-align:center; }
+
+  /* SCROLL REVEAL */
+  .reveal{opacity:0; transform:translateY(30px); transition:opacity .75s cubic-bezier(.2,.7,.2,1), transform .75s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  .why-grid .why-card:nth-child(1),.reviews-row .review-card:nth-child(1),.process-row .process-step:nth-child(1),.pain-grid .pain-card:nth-child(1),.gallery-grid .gallery-item:nth-child(1){transition-delay:.03s;}
+  .why-grid .why-card:nth-child(2),.reviews-row .review-card:nth-child(2),.process-row .process-step:nth-child(2),.pain-grid .pain-card:nth-child(2),.gallery-grid .gallery-item:nth-child(2){transition-delay:.1s;}
+  .why-grid .why-card:nth-child(3),.reviews-row .review-card:nth-child(3),.process-row .process-step:nth-child(3),.pain-grid .pain-card:nth-child(3),.gallery-grid .gallery-item:nth-child(3){transition-delay:.17s;}
+  .why-grid .why-card:nth-child(4),.process-row .process-step:nth-child(4),.gallery-grid .gallery-item:nth-child(4){transition-delay:.24s;}
+  .port-col .port-item:nth-child(1){transition-delay:.05s;}
+  .port-col .port-item:nth-child(2){transition-delay:.16s;}
+  .port-col .port-item:nth-child(3){transition-delay:.27s;}
+  .port-col:nth-child(2) .port-item:nth-child(1){transition-delay:.11s;}
+  .port-col:nth-child(2) .port-item:nth-child(2){transition-delay:.22s;}
+  .port-col:nth-child(2) .port-item:nth-child(3){transition-delay:.33s;}
+  @media (prefers-reduced-motion: reduce){ .reveal{transition:none; opacity:1; transform:none;} }
+
+  /* STUDIO GALLERY */
+  .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  @media (max-width:900px){ .gallery-grid{grid-template-columns:1fr 1fr;} }
+  .gallery-item{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--hair);aspect-ratio:3/4;}
+  .gallery-item img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.02);transition:transform .6s ease;}
+  .gallery-item:hover img{transform:scale(1.06);}
+  .gallery-item::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg, rgba(8,32,66,.55), transparent 45%);}
+</style>
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script>
+  if (window.netlifyIdentity) {
+    window.netlifyIdentity.on("init", (user) => {
+      if (!user) {
+        window.netlifyIdentity.on("login", () => { document.location.href = "/admin/"; });
+      }
+    });
+  }
+</script>
+</head>
+<body>
+
+<div class="wrap">
+  <nav>
+    <div class="brand">
+      <img id="crestNav" src="images/crest.jpg" alt="Professor Kbaw School of Fashion and Designing crest">
+      <div class="brand-text">
+        <span class="brand-name">Professor Kbaw</span>
+        <span class="brand-sub">School of Fashion and Designing</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#programs">Programs</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#why">Why Us</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <button type="button" class="btn btn-gold" style="padding:11px 22px;border:none;font-family:inherit;cursor:pointer;" onclick="openRegModal()">Apply Now</button>
+  </nav>
+</div>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+  <img id="heroImg" class="hero-bg" src="images/hero.jpg" alt="">
+  <div class="hero-scrim"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <div class="eyebrow">Tarkwa · Est. 2020</div>
+      <h1>Unlock your creativity<br><em>where passion meets expertise.</em></h1>
+      <p class="lead">Join the premier fashion school in Tarkwa and unleash your full potential — expert instructors, state-of-the-art facilities, and real industry connections.</p>
+      <div class="hero-ctas">
+        <button type="button" class="btn btn-gold" style="border:none;font-family:inherit;cursor:pointer;" onclick="openRegModal()">Apply Now</button>
+        <a href="#contact" class="btn btn-ghost">Schedule a Tour</a>
+      </div>
+      <div class="hero-badges">
+        <div class="b"><div class="n">4</div><div class="l">Core Programs</div></div>
+        <div class="b"><div class="n">Small</div><div class="l">Class Sizes</div></div>
+        <div class="b"><div class="n">2020</div><div class="l">Founded</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <!-- PROGRAMS & HOW WE SOLVE THEM -->
+  <section id="programs">
+    <div class="section-head reveal">
+      <div class="eyebrow">What You Get</div>
+      <h2>Built around the career you're chasing.</h2>
+    </div>
+    <div class="solve-grid">
+      <div class="solve-list">
+        <div class="row"><div class="mk">1</div><div><h4>Learn from people who've done it</h4><p>Experienced professionals who teach with real industry passion, not just theory.</p></div></div>
+        <div class="row"><div class="mk">2</div><div><h4>Skills across the whole craft</h4><p>Design, production, marketing, and styling — developed together, not in isolation.</p></div></div>
+        <div class="row"><div class="mk">3</div><div><h4>A portfolio that opens doors</h4><p>Leave with a body of work built to launch your career, not just a certificate.</p></div></div>
+        <div class="row"><div class="mk">4</div><div><h4>A network that outlasts the classroom</h4><p>Connect with industry insiders and like-minded creatives from day one.</p></div></div>
+      </div>
+      <div class="programs-card reveal">
+        <h3>Programs</h3>
+        <ul>
+          <li><span class="dot"></span>Fashion Design</li>
+          <li><span class="dot"></span>Fashion Marketing and Management</li>
+          <li><span class="dot"></span>Fashion Styling and Image Consulting</li>
+          <li><span class="dot"></span>Textile Design and Production</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- WHY CHOOSE US -->
+  <section id="why" class="tight">
+    <div class="gold-panel">
+      <div class="section-head center reveal">
+        <div class="eyebrow">Why Choose Us</div>
+        <h2>Four reasons students choose Professor Kbaw School of Fashion and Designing.</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card reveal"><div class="ic">◆</div><h4>Small Class Sizes</h4><p>Personalized attention in every session, not lost in a crowd.</p></div>
+        <div class="why-card reveal"><div class="ic">◆</div><h4>Real Internships</h4><p>Placement opportunities with top fashion brands.</p></div>
+        <div class="why-card reveal"><div class="ic">◆</div><h4>Modern Facilities</h4><p>State-of-the-art equipment for hands-on learning.</p></div>
+        <div class="why-card reveal"><div class="ic">◆</div><h4>Career Support</h4><p>Ongoing mentorship well past graduation day.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- REVIEWS -->
+  <section>
+    <div class="section-head reveal">
+      <div class="eyebrow">Student Voices</div>
+      <h2>What our graduates say.</h2>
+    </div>
+    <div class="reviews-row">
+      <div class="review-card reveal"><div class="stars">★★★★★</div><p class="q">"The hands-on studio time made all the difference — I built a portfolio I was actually proud to show."</p><div class="reviewer"><div class="avatar"><img id="reviewAvatar2" src="images/studio-2.jpg" alt=""></div><div class="who"><b>Fashion Design graduate</b><span>Class of 2024</span></div></div></div>
+      <div class="review-card reveal"><div class="stars">★★★★☆</div><p class="q">"Small classes meant every instructor actually knew my work and pushed me to improve it."</p><div class="reviewer"><div class="avatar"><img id="reviewAvatar3" src="images/studio-3.jpg" alt=""></div><div class="who"><b>Styling &amp; Image Consulting</b><span>Class of 2023</span></div></div></div>
+      <div class="review-card reveal"><div class="stars">★★★☆☆</div><p class="q">"My internship placement turned into a full offer before I even finished the program."</p><div class="reviewer"><div class="avatar"><img id="reviewAvatar4" src="images/studio-4.jpg" alt=""></div><div class="who"><b>Fashion Marketing graduate</b><span>Class of 2024</span></div></div></div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="section-head reveal">
+      <div class="eyebrow">Portfolio</div>
+      <h2>Work made in our studios.</h2>
+    </div>
+    <div class="filter-row">
+      <div class="f active">All</div>
+      <div class="f">Runway</div>
+      <div class="f">Menswear</div>
+      <div class="f">Craftsmanship</div>
+    </div>
+    <div class="portfolio-split">
+      <div class="port-col">
+        <div class="port-item reveal"><img id="port2" src="images/portfolio-2.jpg" alt="Runway coat look"><div class="port-tag">Runway</div></div>
+        <div class="port-item reveal"><img id="port4" src="images/portfolio-4.jpg" alt="Kente runway look"><div class="port-tag">Runway</div></div>
+        <div class="port-item reveal"><img id="port5" src="images/portfolio-5.jpg" alt="Gold jumpsuit runway look"><div class="port-tag">Runway</div></div>
+      </div>
+      <div class="port-col">
+        <div class="port-item reveal"><img id="port1" src="images/portfolio-1.jpg" alt="Menswear look with tailored tunic"><div class="port-tag">Menswear</div></div>
+        <div class="port-item reveal"><img id="port3" src="images/portfolio-3.jpg" alt="White embroidered polo"><div class="port-tag">Menswear</div></div>
+        <div class="port-item reveal"><img id="port6" src="images/portfolio-6.jpg" alt="Student sewing in the studio"><div class="port-tag">Craftsmanship</div></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- STUDIO LIFE GALLERY -->
+  <section>
+    <div class="section-head reveal">
+      <div class="eyebrow">Behind The Scenes</div>
+      <h2>Inside our studios.</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal"><img id="studioG1" src="images/studio-1.jpg" alt="Class session at the school"></div>
+      <div class="gallery-item reveal"><img id="studioG2" src="images/studio-2.jpg" alt="Student working at a sewing machine"></div>
+      <div class="gallery-item reveal"><img id="studioG3" src="images/studio-3.jpg" alt="Student sewing by the window"></div>
+      <div class="gallery-item reveal"><img id="studioG4" src="images/studio-4.jpg" alt="Students working with printed fabric"></div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- PROCESS -->
+  <section id="process" class="tight">
+    <div class="gold-panel">
+      <div class="section-head center reveal">
+        <div class="eyebrow">Our Process</div>
+        <h2>From application to career-ready.</h2>
+      </div>
+      <div class="process-row">
+        <div class="process-step reveal"><div class="step-num">01</div><h4>Apply or tour</h4><p>Reach out to schedule a visit or start your application.</p></div>
+        <div class="process-step reveal"><div class="step-num">02</div><h4>Choose your program</h4><p>Design, marketing, styling, or textiles — pick your track.</p></div>
+        <div class="process-step reveal"><div class="step-num">03</div><h4>Train &amp; build</h4><p>Hands-on studio work across the full craft, guided by instructors.</p></div>
+        <div class="process-step reveal"><div class="step-num">04</div><h4>Launch your career</h4><p>Graduate with a portfolio, a network, and internship experience.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- FIT / NOT FIT -->
+  <section>
+    <div class="section-head center reveal">
+      <div class="eyebrow">Is This You?</div>
+      <h2>Who thrives at Professor Kbaw School of Fashion and Designing.</h2>
+    </div>
+    <div class="fit-grid">
+      <div class="fit-col yes reveal">
+        <div class="fit-head"><div class="mk">✓</div><h3>This is for you if...</h3></div>
+        <div class="fit-row"><span class="m">✓</span>You want to turn a passion for fashion into a real career.</div>
+        <div class="fit-row"><span class="m">✓</span>You learn best hands-on, in small groups, with direct feedback.</div>
+        <div class="fit-row"><span class="m">✓</span>You want a portfolio and industry contacts, not just a certificate.</div>
+        <div class="fit-row"><span class="m">✓</span>You're ready to commit to design, marketing, styling, or textiles.</div>
+      </div>
+      <div class="fit-col no reveal">
+        <div class="fit-head"><div class="mk">✕</div><h3>This isn't for you if...</h3></div>
+        <div class="fit-row"><span class="m">✕</span>You're looking for a purely online, self-paced course.</div>
+        <div class="fit-row"><span class="m">✕</span>You want a big-lecture-hall experience with little feedback.</div>
+        <div class="fit-row"><span class="m">✕</span>You're not ready to invest real studio time in your craft.</div>
+        <div class="fit-row"><span class="m">✕</span>You're outside Tarkwa and can't attend in person.</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- PAIN POINTS -->
+  <section>
+    <div class="section-head reveal">
+      <div class="eyebrow">We Hear You</div>
+      <h2>The struggles that bring students to us.</h2>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card reveal"><div class="qm">"</div><p>"I love fashion but don't know where to start turning it into a career."</p></div>
+      <div class="pain-card reveal"><div class="qm">"</div><p>"I've taught myself online, but I have no portfolio and no industry contacts."</p></div>
+      <div class="pain-card reveal"><div class="qm">"</div><p>"I want real studio time and feedback, not another self-paced course I abandon."</p></div>
+    </div>
+  </section>
+
+  <!-- MID CTA -->
+  <section id="apply">
+    <div class="cta-band reveal">
+      <div class="eyebrow" style="justify-content:center;">Ready When You Are</div>
+      <h2>Apply now, or schedule a tour of our Tarkwa studios.</h2>
+      <p>Expert instructors, real facilities, and a network that follows you after graduation.</p>
+      <div class="btns">
+        <button type="button" class="btn btn-gold" style="border:none;font-family:inherit;cursor:pointer;" onclick="openRegModal()">Apply Now</button>
+        <a href="#contact" class="btn btn-ghost">Schedule a Tour</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="tight">
+    <div class="gold-panel">
+      <div class="section-head center reveal">
+        <div class="eyebrow">FAQs</div>
+        <h2>Good to know before you apply.</h2>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>Where is the school located?<span></span></summary>
+          <div class="a">Professor Kbaw School of Fashion and Designing is located at Market Circle, Tarkwa.</div>
+        </details>
+        <details>
+          <summary>What programs do you offer?</summary>
+          <div class="a">Fashion Design, Fashion Marketing and Management, Fashion Styling and Image Consulting, and Textile Design and Production.</div>
+        </details>
+        <details>
+          <summary>Do you offer internships?</summary>
+          <div class="a">Yes — students get internship opportunities with top fashion brands as part of their training.</div>
+        </details>
+        <details>
+          <summary>How do I apply or book a tour?</summary>
+          <div class="a">Call 0240 315 355 / 0536 523 434, email isaackobinakbaw@gmail.com, or visit profkbawd.com to apply or schedule a tour.</div>
+        </details>
+        <details>
+          <summary>How big are the classes?</summary>
+          <div class="a">We keep class sizes small so every student gets personalized attention and mentorship.</div>
+      </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section id="contact" class="final-cta reveal">
+    <div class="eyebrow" style="justify-content:center;">Get In Touch</div>
+    <h2>Your fashion career starts at Market Circle, Tarkwa.</h2>
+    <p>Apply now or schedule a tour — our team will walk you through programs, facilities, and next steps.</p>
+    <a href="https://wa.me/233240315355?text=Hi%2C%20I%27d%20like%20to%20apply%20or%20schedule%20a%20tour%20at%20Professor%20KBaw%20School%20of%20Fashion." target="_blank" rel="noopener" class="btn btn-gold" style="padding:18px 40px;">Apply Now or Schedule a Tour</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand"><img id="crestFooter" src="images/crest.jpg" alt="Professor Kbaw School of Fashion and Designing crest">
+          <div class="brand-text">
+            <span class="brand-name">Professor Kbaw</span>
+            <span class="brand-sub">School of Fashion and Designing</span>
+          </div>
+        </div>
+        <p>Training professionals, achieving excellence — Professor Kbaw School of Fashion and Designing, Tarkwa.</p>
+      </div>
+      <div>
+        <h5>Programs</h5>
+        <ul>
+          <li><a href="#programs">Fashion Design</a></li>
+          <li><a href="#programs">Fashion Marketing &amp; Management</a></li>
+          <li><a href="#programs">Styling &amp; Image Consulting</a></li>
+          <li><a href="#programs">Textile Design &amp; Production</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#why">Why Choose Us</a></li>
+          <li><a href="#process">Our Process</a></li>
+          <li><a href="#faq">FAQs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="tel:0240315355">0240 315 355</a></li>
+          <li><a href="tel:0536523434">0536 523 434</a></li>
+          <li><a href="mailto:isaackobinakbaw@gmail.com">isaackobinakbaw@gmail.com</a></li>
+          <li><a href="https://profkbawd.com">profkbawd.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>Market Circle, Tarkwa — Professor Kbaw School of Fashion and Designing</div>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8.2h2.75l.41-3.19h-3.16V7.6c0-.92.26-1.55 1.58-1.55h1.68V3.19C16.46 3.13 15.4 3 14.16 3c-2.6 0-4.38 1.58-4.38 4.49v2.12H7v3.19h2.78V21h3.72z"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.4 2.3 1.9 3.8 4.5 4v3c-1.6 0-3-.5-4.5-1.5v6.8c0 3.5-2.5 6-6 6-3.4 0-6-2.6-6-6 0-3.3 2.6-6 6-6 .4 0 .8 0 1.2.1v3.2a2.9 2.9 0 1 0 2.1 2.8V3h2.7z"/></svg></a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const targets = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+  targets.forEach(el => io.observe(el));
+
+  // subtle hero parallax
+  const heroBg = document.querySelector('.hero-bg');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (heroBg && !prefersReduced) {
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y < window.innerHeight * 1.4) {
+        heroBg.style.transform = `translateY(${y * 0.05}px) scale(${1 + Math.min(y / 2200, 0.07)})`;
+      }
+    }, { passive: true });
+  }
+});
+</script>
+
+<!-- REGISTRATION MODAL -->
+<div class="modal-overlay" id="regModal" onclick="if(event.target===this) closeRegModal()">
+  <div class="modal-card">
+    <div class="modal-close" onclick="closeRegModal()">✕</div>
+    <h3>Apply to Professor Kbaw</h3>
+    <p class="sub">Fill this in and we'll pick it up on WhatsApp to confirm your spot.</p>
+    <form id="regForm" onsubmit="submitRegForm(event)">
+      <div class="field">
+        <label for="regName">Full name</label>
+        <input type="text" id="regName" name="regName" placeholder="e.g. Ama Owusu" required>
+      </div>
+      <div class="field">
+        <label for="regContact">Contact <span class="opt">(optional)</span></label>
+        <input type="text" id="regContact" name="regContact" placeholder="Email or alternate phone">
+      </div>
+      <div class="field">
+        <label for="regWhatsapp">WhatsApp number</label>
+        <input type="tel" id="regWhatsapp" name="regWhatsapp" placeholder="e.g. 024 000 0000" required>
+      </div>
+      <div class="field">
+        <label for="regLocation">Location</label>
+        <input type="text" id="regLocation" name="regLocation" placeholder="e.g. Tarkwa">
+      </div>
+      <div class="field">
+        <label for="regSource">How did you hear about us?</label>
+        <select id="regSource" name="regSource">
+          <option value="">Select an option</option>
+          <option>Instagram</option>
+          <option>Facebook</option>
+          <option>WhatsApp / Friend referral</option>
+          <option>Google search</option>
+          <option>Walked past the school</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-gold modal-submit">Send Application</button>
+      <p class="modal-note">Submitting opens WhatsApp with your details pre-filled to our team.</p>
+    </form>
+  </div>
+</div>
+
+<script>
+function openRegModal(){
+  document.getElementById('regModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeRegModal(){
+  document.getElementById('regModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeRegModal();
+});
+function submitRegForm(e){
+  e.preventDefault();
+  const name = document.getElementById('regName').value.trim();
+  const contact = document.getElementById('regContact').value.trim();
+  const whatsapp = document.getElementById('regWhatsapp').value.trim();
+  const location = document.getElementById('regLocation').value.trim();
+  const source = document.getElementById('regSource').value.trim();
+
+  let message = "New application — Professor Kbaw School of Fashion and Designing%0A";
+  message += "Full name: " + encodeURIComponent(name) + "%0A";
+  if (contact) message += "Contact: " + encodeURIComponent(contact) + "%0A";
+  message += "WhatsApp number: " + encodeURIComponent(whatsapp) + "%0A";
+  if (location) message += "Location: " + encodeURIComponent(location) + "%0A";
+  if (source) message += "Heard about us via: " + encodeURIComponent(source) + "%0A";
+
+  window.open("https://wa.me/233240315355?text=" + message, "_blank");
+  document.getElementById('regForm').reset();
+  closeRegModal();
+}
+</script>
+
+<script>
+// Load the latest images set by the founder via /admin, falling back to the
+// defaults already in the HTML if the manifest is missing or unreachable.
+fetch('images/manifest.json', { cache: 'no-store' })
+  .then(r => r.ok ? r.json() : null)
+  .then(m => {
+    if (!m) return;
+    const setSrc = (id, url) => { const el = document.getElementById(id); if (el && url) el.src = url; };
+    setSrc('heroImg', m.hero);
+    setSrc('crestNav', m.crest);
+    setSrc('crestFooter', m.crest);
+    setSrc('port1', m.portfolio_1);
+    setSrc('port2', m.portfolio_2);
+    setSrc('port3', m.portfolio_3);
+    setSrc('port4', m.portfolio_4);
+    setSrc('port5', m.portfolio_5);
+    setSrc('port6', m.portfolio_6);
+    setSrc('studioG1', m.studio_1);
+    setSrc('studioG2', m.studio_2);
+    setSrc('studioG3', m.studio_3);
+    setSrc('studioG4', m.studio_4);
+    setSrc('reviewAvatar2', m.studio_2);
+    setSrc('reviewAvatar3', m.studio_3);
+    setSrc('reviewAvatar4', m.studio_4);
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>
